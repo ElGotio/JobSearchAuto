@@ -12,6 +12,8 @@
   h2 { font-size: 1.12em; font-weight: 600; color: #1f4e5f; margin: 5mm 0 1.6mm; padding-bottom: .8mm; border-bottom: .3mm solid #b9c7cc; }
   h3 { font-size: 1em; font-weight: 600; }
   .bloc { break-inside: avoid; margin-bottom: 2.6mm; }
+  .tete { display: flex; justify-content: space-between; gap: 6mm; }
+  .dates { white-space: nowrap; }
   .cadre { color: #4a4f55; }
   ul { list-style: none; margin-top: .6mm; }
   li { padding-left: 4mm; text-indent: -4mm; margin-bottom: .5mm; }
@@ -27,15 +29,15 @@
 <p>{{accroche}}</p>
 {{#rubriques.experiences}}<h2>{{.}}</h2>{{/rubriques.experiences}}
 {{#experiences}}
-<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+<div class="bloc"><h3>{{poste}}</h3><div class="tete cadre"><p>{{employeur}}</p><p class="dates">{{dates}}</p></div><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
 {{/experiences}}
 {{#rubriques.projets}}<h2>{{.}}</h2>{{/rubriques.projets}}
 {{#projets}}
-<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+<div class="bloc"><h3>{{poste}}</h3><div class="tete cadre"><p>{{employeur}}</p><p class="dates">{{dates}}</p></div><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
 {{/projets}}
 {{#rubriques.formation}}<h2>{{.}}</h2>{{/rubriques.formation}}
 {{#formation}}
-<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+<div class="bloc"><h3>{{poste}}</h3><div class="tete cadre"><p>{{employeur}}</p><p class="dates">{{dates}}</p></div><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
 {{/formation}}
 {{#rubriques.competences}}<h2>{{.}}</h2>{{/rubriques.competences}}
 <ul>{{#competences}}<li class="simple">{{.}}</li>{{/competences}}</ul>

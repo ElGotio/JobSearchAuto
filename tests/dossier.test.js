@@ -4,10 +4,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { controler } = require('../moteur/controles');
 const { lireCv, enTexte } = require('../moteur/cv');
-const { langueDe, nomPropre, donneesCv, pertes } = require('../moteur/dossier');
+const { langueDe, nomPropre, donneesCv, complementDe, noteDeRelecture, pertes } = require('../moteur/dossier');
+const { charger } = require('../moteur/fiches');
+const { filtrer } = require('../moteur/filtres');
 const { rubriques, dates } = require('../moteur/ats');
 const { remplir } = require('../moteur/pdf');
-const { dossierDe } = require('./outils');
+const { dossierDe, offre } = require('./outils');
 const LANGUES = require('../donnees/langues.json');
 
 const cv = lireCv(fs.readFileSync(path.join(__dirname, '..', 'exemples', 'stage-paris', 'cv.md'), 'utf8'));
@@ -83,4 +85,31 @@ test('un nombre ne se coupe pas en fin de ligne', () => {
   assert.equal(dit('90 000 euros, 1 200 000 lignes, 12 % et 30 €'), '90\u00a0000 euros, 1\u00a0200\u00a0000 lignes, 12\u00a0% et 30\u00a0€');
   assert.equal(dit('de 2019 à 2021, 3 équipes, le 12 2024, 06 12 34 56 78'), 'de 2019 à 2021, 3 équipes, le 12 2024, 06 12 34 56 78');
   assert.equal(remplir('{{#l}}<li>{{.}}</li>{{/l}}', { l: ['2 000 clients'] }), '<li>2\u00a0000 clients</li>');
+});
+
+test('la lettre fait 160 à 240 mots', () => {
+  const de = (n) => erreurs({ lettre: [Array(21).fill(lettre).join(' ').split(' ').slice(0, n).join(' ')] });
+  assert.deepEqual([159, 160, 240, 241].map(de), ['lettre : 159 mots, il en faut 170 à 230.', '', '', 'lettre : 241 mots, il en faut 170 à 230.']);
+});
+test('le lieu écrit deux fois n\'apparaît qu\'une fois, les dates sont à part', () => {
+  const lu = cvAvec('### Master Statistique | Université de Rennes | Rennes | 2021 à 2023\n### Licence Gestion | Rennes | Rennes | 2020');
+  const { formation } = donneesCv(BON, lu, { rubriques: LANGUES.fr.rubriques });
+  assert.deepEqual(formation.map((b) => [b.employeur, b.dates]), [['Université de Rennes | Rennes', '2021 à 2023'], ['Rennes', '2020']]);
+  assert.match(page(lu), /<h3>Licence Gestion<\/h3><div class="tete cadre"><p>Rennes<\/p><p class="dates">2020<\/p><\/div>/);
+  // Un modèle de CV copié avant la 1.0.1 garde sa ligne entière.
+  assert.equal(remplir('{{#formation}}{{cadre}};{{/formation}}', { formation }), 'Université de Rennes | Rennes | 2021 à 2023;Rennes | 2020;');
+});
+test('un début d\'annonce différent est à vérifier avant d\'envoyer', () => {
+  const { criteres, choix } = charger(dossierDe('stage-paris'));
+  const note = (html) => {
+    const o = offre({ titre: 'Stage Data Analyst', html });
+    return noteDeRelecture({ annonce: { ...o, ...filtrer(o, { ...criteres, ...choix }) }, texte: BON, erreurs: [], cv });
+  };
+  assert.match(note('<p>Stage de 6 mois. Début : septembre 2027.</p>'), /## À vérifier avant d'envoyer\n- début annoncé : septembre 2027\n/);
+  assert.match(note('<p>Stage de 6 mois. Début : mars 2027.</p>'), /## À vérifier avant d'envoyer\n- rien\n/);
+});
+test('un début vide est dit « non précisé », pas « libre »', () => {
+  const de = (changer) => complementDe(charger(dossierDe('stage-paris', changer)));
+  assert.match(de({}), /\nDébut : mars 2027\. Durée : 5 à 6 mois\.$/);
+  assert.match(de({ 'profil.md': [[/^début : .*$/m, 'début :']] }), /\nDébut : non précisé\. Durée/);
 });

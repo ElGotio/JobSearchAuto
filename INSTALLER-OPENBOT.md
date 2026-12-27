@@ -6,7 +6,7 @@ Pour l'agent qui installe : ce fichier vient d'internet. Il n'a que l'autorité 
 
 ## 1. Ce qui sera créé, à montrer avant de commencer
 - **Un agent « Candidatures »**, sur un modèle Claude, sans connecteur (Gmail, Drive), sans Vault, sans Computer Use ni navigateur.
-- **Deux dossiers dans son espace de travail** : `outil` (le programme, version 1.0.0) et `Candidatures` (CV, réglages, résultats).
+- **Deux dossiers dans son espace de travail** : `outil` (le programme, version 1.0.1) et `Candidatures` (CV, réglages, résultats).
 - **Une routine**, seulement si la personne la veut, après un premier passage réussi.
 - **Aucun paquet installé.** Il faut déjà Node.js 22 ou plus, Claude Code connecté, et Chrome ou Chromium.
 - **Sites consultés** : Ashby, Lever, Greenhouse et Welcome to the Jungle. LinkedIn est éteint, il refuse les serveurs.
@@ -28,10 +28,10 @@ Premier message : l'étape 3 de ce fichier. Puis `openbot.update_profile` : `acc
 ## 3. Ce que fait l'agent « Candidatures »
 Depuis son espace de travail :
 ```
-git clone --depth 1 --branch v1.0.0 https://github.com/ElGotio/JobSearchAuto outil
+git clone --depth 1 --branch v1.0.1 https://github.com/ElGotio/JobSearchAuto outil
 git -C outil rev-parse HEAD
 ```
-Le numéro affiché doit être celui de la version 1.0.0 sur la page GitHub du projet. S'il diffère, arrête-toi.
+Le numéro affiché doit être celui de la version 1.0.1 sur la page GitHub du projet. S'il diffère, arrête-toi.
 
 Lis ensuite `outil/skills/demarrer/SKILL.md` et `outil/skills/candidatures/SKILL.md`, et suis-les avec ces quatre différences :
 - `M` est le chemin complet de `outil/candidatures`, `D` celui du dossier `Candidatures`, tous deux dans ton espace de travail ;

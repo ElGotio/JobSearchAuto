@@ -28,12 +28,14 @@ function retrouver(dossier, choix) {
   throw new Error(`Offre introuvable : ${choix}. Donne son numéro dans la liste du jour.`);
 }
 
+// Ce que la lettre peut dire de la recherche. Un début vide n'est pas « libre » : la lettre n'en parle pas.
+const complementDe = ({ recherche, criteres: c }) => `${recherche}\nDébut : ${c.debut || 'non précisé'}. Durée : ${c.duree || 'sans objet'}.`;
+
 function redaction({ dossier, fiches, cv, annonce, langue, regles }) {
   const consigne = lire(joindre(RACINE, 'consignes', 'ecrire.md'));
   const { mois, nombres, interdits } = LANGUES[langue];
   const texteAnnonce = extrait(annonce.texte, ANNONCE);
-  const c = fiches.criteres;
-  const complement = `${fiches.recherche}\nDébut : ${c.debut || 'libre'}. Durée : ${c.duree || 'sans objet'}.`;
+  const complement = complementDe(fiches);
   const base = `Langue du CV et de la lettre : ${langue === 'en' ? `anglais, orthographe ${regles.anglais}` : 'français'}. « manques » : toujours en français.
 Mots interdits : ${interdits.join(', ')}.
 <cv>\n${enTexte(cv)}\n</cv>
@@ -52,9 +54,10 @@ Mots interdits : ${interdits.join(', ')}.
 }
 
 function donneesCv(texte, cv, commun) {
-  const cadre = (b) => [b.entreprise, b.lieu, b.dates].filter(Boolean).join(' | ');
   const choisis = (origine, choix) => (choix || []).map((x) => ({ ...origine.find((b) => b.id === x.id), points: x.points.map((p) => p.texte) }));
-  const montrer = (blocs) => blocs.map((b) => ({ poste: b.poste, cadre: cadre(b), points: b.points }));
+  const joints = (...parties) => [...new Set(parties)].filter(Boolean).join(' | '); // « Lyon | Lyon » s'écrit une fois
+  // cadre : tout sur une ligne, pour un modèle de CV copié avant la 1.0.1.
+  const montrer = (blocs) => blocs.map(({ poste, entreprise, lieu, dates, points }) => ({ poste, employeur: joints(entreprise, lieu), dates, cadre: joints(entreprise, lieu, dates), points }));
   const ordre = (liste) => cv.experiences.map((b) => liste.find((x) => x.id === b.id)).filter(Boolean); // toujours antéchronologique
   const projets = montrer(choisis(cv.projets, texte.projets).filter((b) => b.points.length));
   const contenu = {
@@ -125,8 +128,9 @@ const noteDeRelecture = ({ annonce, texte, erreurs, cv }) => {
   const faits = Object.fromEntries([...cv.experiences, ...cv.projets, ...cv.formation].flatMap((b) => [[b.id, b.poste], ...b.points.map((p) => [p.id, p.texte])]).concat(cv.competences.map((c) => [c.id, c.texte])));
   const liste = (l) => l.map((x) => `- ${x}`).join('\n') || '- rien';
   return `# ${annonce.titre} · ${nomPropre(annonce.entreprise)}\n${annonce.lien}\n\n## Contrôles\n${liste(erreurs.length ? erreurs : ['tous passés'])}\n\n`
+    + `## À vérifier avant d'envoyer\n${liste(annonce.verifier || [])}\n\n`
     + `## Liens entre l'offre et le CV\n${liste((texte.liens || []).map((l) => `« ${l.annonce} » : ${faits[l.cv] || l.cv}`))}\n\n`
     + `## Demandé par l'annonce, absent du CV\n${liste((texte.manques || []).filter(Boolean))}\n`;
 };
 
-module.exports = { PREPARES, preparer, donneesCv, pertes, langueDe, nomPropre };
+module.exports = { PREPARES, preparer, donneesCv, complementDe, noteDeRelecture, pertes, langueDe, nomPropre };

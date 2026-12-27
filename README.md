@@ -32,7 +32,7 @@ Claude te demande parfois la permission de lancer une commande. Pour chercher ou
 Donne ce lien à ton agent principal et écris « Installe Candidatures en suivant ce fichier » :
 
 ```
-https://github.com/ElGotio/JobSearchAuto/blob/main/INSTALLER-OPENBOT.md
+https://github.com/ElGotio/JobSearchAuto/blob/v1.0.1/INSTALLER-OPENBOT.md
 ```
 
 Il te montre ce qu'il va créer et attend ton accord. Compte 10 minutes d'installation, puis 25 minutes de questions.

@@ -3,7 +3,7 @@ const { simple } = require('./texte');
 const { enTexte } = require('./cv');
 const LANGUES = require('../donnees/langues.json');
 
-const LETTRE = { min: 150, max: 250 };
+const LETTRE = { min: 160, max: 240 }; // la consigne vise 170 à 230 : dix mots d'écart ne valent pas une réécriture
 const mots = (t) => simple(t).match(/[a-z0-9+#]+(?:'(?=[a-z]))?/g) || [];
 const racine = (m) => m.slice(0, 5);
 

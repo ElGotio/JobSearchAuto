@@ -1,7 +1,7 @@
 {
   "name": "candidatures",
   "displayName": "Candidatures",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Trouve des offres d'emploi, les classe avec leurs raisons, prépare un CV et une lettre par offre. Rien n'est envoyé : tu postules toi-même.",
   "author": { "name": "ElGotio" },
   "repository": "https://github.com/ElGotio/JobSearchAuto",

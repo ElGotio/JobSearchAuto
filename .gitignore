@@ -1,0 +1,16 @@
+# Les données de la personne vivent dans son dossier « Candidatures », jamais ici. Au cas où il serait posé à côté :
+etat/
+Sorties/
+Depot/
+automatique/
+suivi.csv
+coordonnees.md
+profil.md
+reglages.md
+sources.md
+cv*.md
+*.pdf
+*.docx
+.DS_Store
+!exemples/**/*.md
+!modeles/depart/*.md

@@ -1,0 +1,5 @@
+{
+  "ailleurs": { "format": "A4", "pages": 1, "anglais": "britannique", "sans": [] },
+  "Royaume-Uni": { "format": "A4", "pages": 2, "anglais": "britannique", "sans": ["photo", "date de naissance", "nationalité", "situation familiale"] },
+  "États-Unis": { "format": "Letter", "pages": 1, "anglais": "américaine", "sans": ["photo", "date de naissance", "nationalité", "situation familiale"] }
+}

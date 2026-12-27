@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{langue}}">
+<meta charset="utf-8">
+<title>CV {{nom}}</title>
+<style>
+  @page { size: {{format}}; margin: 15mm 18mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: {{corps}}pt/1.42 "Avenir Next", "Helvetica Neue", "Liberation Sans", Arial, sans-serif; color: #1d1f21; }
+  h1 { font-size: 2.15em; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+  .titre { font-size: 1.12em; margin-top: 1.2mm; }
+  .contact { margin-top: 1.6mm; color: #4a4f55; }
+  h2 { font-size: 1.12em; font-weight: 600; color: #1f4e5f; margin: 5mm 0 1.6mm; padding-bottom: .8mm; border-bottom: .3mm solid #b9c7cc; }
+  h3 { font-size: 1em; font-weight: 600; }
+  .bloc { break-inside: avoid; margin-bottom: 2.6mm; }
+  .cadre { color: #4a4f55; }
+  ul { list-style: none; margin-top: .6mm; }
+  li { padding-left: 4mm; text-indent: -4mm; margin-bottom: .5mm; }
+  li::before { content: "-"; display: inline-block; width: 4mm; text-indent: 0; }
+  .simple { padding-left: 0; text-indent: 0; }
+  .simple::before { content: none; }
+</style>
+<body>
+<h1>{{nom}}</h1>
+<p class="titre">{{titre}}</p>
+<p class="contact">{{ville}} | {{telephone}} | {{email}}{{#lien}} | {{.}}{{/lien}}</p>
+<h2>{{rubriques.profil}}</h2>
+<p>{{accroche}}</p>
+{{#rubriques.experiences}}<h2>{{.}}</h2>{{/rubriques.experiences}}
+{{#experiences}}
+<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+{{/experiences}}
+{{#rubriques.projets}}<h2>{{.}}</h2>{{/rubriques.projets}}
+{{#projets}}
+<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+{{/projets}}
+{{#rubriques.formation}}<h2>{{.}}</h2>{{/rubriques.formation}}
+{{#formation}}
+<div class="bloc"><h3>{{poste}}</h3><p class="cadre">{{cadre}}</p><ul>{{#points}}<li>{{.}}</li>{{/points}}</ul></div>
+{{/formation}}
+{{#rubriques.competences}}<h2>{{.}}</h2>{{/rubriques.competences}}
+<ul>{{#competences}}<li class="simple">{{.}}</li>{{/competences}}</ul>
+{{#rubriques.langues}}<h2>{{.}}</h2>{{/rubriques.langues}}
+<ul>{{#langues}}<li class="simple">{{.}}</li>{{/langues}}</ul>
+</body>
+</html>

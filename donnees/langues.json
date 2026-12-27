@@ -1,0 +1,18 @@
+{
+  "fr": {
+    "rubriques": { "profil": "Profil", "experiences": "Expérience professionnelle", "projets": "Projets", "formation": "Formation", "competences": "Compétences", "langues": "Langues" },
+    "salut": "Madame, Monsieur,",
+    "fin": "Cordialement,",
+    "mois": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "nombres": ["deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
+    "interdits": ["passionné", "dynamique", "motivé", "grand intérêt", "me permets", "fort de", "forte de", "relever de nouveaux défis", "mettre à profit", "parfaitement", "idéal", "véritable", "n'hésitez pas", "au cœur de", "s'inscrit dans", "m'épanouir", "force de proposition"]
+  },
+  "en": {
+    "rubriques": { "profil": "Profile", "experiences": "Work Experience", "projets": "Projects", "formation": "Education", "competences": "Skills", "langues": "Languages" },
+    "salut": "Dear Hiring Team,",
+    "fin": "Kind regards,",
+    "mois": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "nombres": ["two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+    "interdits": ["passionate", "leverage", "delve", "fast-paced", "proven track record", "perfect fit", "spearhead", "thrilled", "excited", "synergy", "testament", "dynamic", "I am writing to", "seamless", "robust", "honed"]
+  }
+}

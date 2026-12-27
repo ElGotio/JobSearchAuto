@@ -1,0 +1,75 @@
+# Sources
+<!-- Une entreprise par ligne : le nom qui figure dans l'adresse de sa page d'offres. -->
+
+## ashby
+- pennylane
+- alan
+- voodoo
+- doctolib
+- joko
+- qonto
+- backmarket
+- dust
+- ledger
+- lemlist
+- hcompany
+- photoroom
+- owkin
+- nabla
+- lifen
+- finary
+- sorare
+- inato
+- ankorstore
+- ogury
+- jellyfish
+- toogoodtogo
+- swan
+- poolside
+
+## lever
+- theodo
+- gojob
+- ippon
+- pigment
+- doctrine
+- verkor
+- veepee
+- scaleway
+- alice-bob
+- malt
+- bigblue
+- swile
+- 360learning
+- brevo
+- agicap
+- heetch
+- vestiairecollective
+- ekimetrics
+- younited
+- blablacar
+- contentsquare
+- kpler
+- equativ
+- lumapps
+- cardiologs
+
+## greenhouse
+- datadog
+- artefact
+- celonis
+- airbnb
+- mirakl
+- helsing
+- hellofresh
+- algolia
+- shifttechnology
+- ivalua
+- dataiku
+- platformsh
+- powerdot
+- contentful
+- thefork
+
+## linkedin
+- stage data analyst | Paris

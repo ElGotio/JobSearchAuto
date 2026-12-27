@@ -1,0 +1,8 @@
+{
+  "name": "job-search-auto",
+  "owner": { "name": "ElGotio" },
+  "description": "Candidatures : trouver des offres et préparer ses dossiers.",
+  "plugins": [
+    { "name": "candidatures", "source": "./", "description": "Trouve des offres d'emploi, les classe avec leurs raisons, prépare un CV et une lettre par offre." }
+  ]
+}

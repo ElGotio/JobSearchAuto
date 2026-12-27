@@ -1,0 +1,14 @@
+{
+  "partsParRang": [3, 2, 1],
+  "secteurSurTrois": [3, 2, 1],
+  "chances": { "essentielle": 2, "souhaitee": 1, "experience": 2 },
+  "enPartie": 0.5,
+  "sansExigence": 50,
+  "anneesManquantesMax": 2,
+  "repartitions": ["60/40", "50/50", "40/60"],
+  "repartitionParDefaut": "50/50",
+  "metierExige": { "seul": 0.5, "voisins": 0.33, "surprises": 0.33 },
+  "ambitieuxSous": 50,
+  "debutantSous": 3,
+  "coudeACoude": 5
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lance le moteur. L'application Claude ne connaît pas toujours l'emplacement de Node : on regarde aux endroits habituels.
+ici=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+for node in "$(command -v node)" /usr/local/bin/node /opt/homebrew/bin/node; do
+  [ -x "$node" ] && exec "$node" "$ici/moteur/candidatures.js" "$@"
+done
+echo "Il manque Node.js : installe la version LTS depuis https://nodejs.org, puis recommence." >&2
+exit 1

@@ -1,0 +1,24 @@
+{
+  "mots": {
+    "ecole de commerce|ecole de management|business school|business|management|gestion(?! de projets?)|commerce|commercial|mba|marketing|vente|entrepreneuriat": ["commerce"],
+    "ingenieurs?|ingenierie|engineering|engineer|genie (civil|industriel|mecanique|electrique|des procedes)|b\\.?eng|stem|mechanical|aerospace|aeronautique|mecanique|electronique": ["ingénieur"],
+    "informatique|computer science|software|information (technology|systems|security)|cybersecurity|systemes d'information|computing|miage|stem": ["informatique"],
+    "statisti\\w+|mathemati\\w+|maths?|quantitative?|data (science|analytics|analysis)|econometri\\w+|actuariat|stem": ["statistique"],
+    "economi\\w+|econometri\\w+|quantitative": ["économie"],
+    "finance|comptabilite|accounting|audit|controle de gestion": ["finance", "commerce"],
+    "logisti\\w+|supply chain|operations": ["logistique", "commerce"],
+    "droit|juridique|law|legal": ["droit"],
+    "ressources humaines|rh|human resources|hr": ["ressources humaines", "commerce"],
+    "communications?|journalisme|media|publicite": ["communication"],
+    "design|graphisme|beaux-arts": ["design"],
+    "psycholog\\w+|sociolog\\w+|sciences sociales|social sciences|sciences politiques|sciences po|political science": ["sciences humaines"],
+    "medecine|medical|medicine|pharmacie|pharmacy|infirmier|nursing|sante|biolog\\w+|life sciences": ["santé"],
+    "physi\\w+|chimie|chemistry|materiaux|materials|food science": ["sciences"]
+  },
+  "titres": {
+    "ingenieure?(?! (commercial|d'affaires|avant-vente))": "ingénieur",
+    "avocate?|juriste": "droit",
+    "infirmiere?|medecin|pharmacien(ne)?|kinesitherapeute": "santé",
+    "psychologue": "sciences humaines"
+  }
+}

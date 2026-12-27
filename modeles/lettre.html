@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{langue}}">
+<meta charset="utf-8">
+<title>{{objet}}</title>
+<style>
+  @page { size: {{format}}; margin: 24mm 25mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: {{corps}}pt/1.55 "Avenir Next", "Helvetica Neue", "Liberation Sans", Arial, sans-serif; color: #1d1f21; }
+  .de { font-weight: 600; font-size: 1.15em; }
+  .contact { color: #4a4f55; }
+  .a { margin-top: 10mm; }
+  .objet { margin: 9mm 0 7mm; font-weight: 600; color: #1f4e5f; }
+  .corps p { margin-bottom: 3.6mm; }
+</style>
+<body>
+<p class="de">{{nom}}</p>
+<p class="contact">{{ville}} | {{telephone}} | {{email}}{{#lien}} | {{.}}{{/lien}}</p>
+<p class="a">{{entreprise}}<br>{{date}}</p>
+<p class="objet">{{objet}}</p>
+<div class="corps">
+<p>{{salut}}</p>
+{{#paragraphes}}<p>{{.}}</p>
+{{/paragraphes}}
+<p>{{fin}}<br>{{nom}}</p>
+</div>
+</body>
+</html>
